@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_register">
+    <sysevent_register action="INSERT_OR_UPDATE">
+        <description>Fired when an interview record is created</description>
+        <event_name>x_acme_l1.interview_created</event_name>
+        <table>x_acme_l1_interview</table>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sysevent_register_3151eee9bf085ec9a32eb0e83a7698ee</sys_update_name>
+        <sys_id>3151eee9bf085ec9a32eb0e83a7698ee</sys_id>
+    </sysevent_register>
+</record_update>

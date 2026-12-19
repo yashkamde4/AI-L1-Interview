@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_register">
+    <sysevent_register action="INSERT_OR_UPDATE">
+        <description>Invitation email. parm1 = candidate email, parm2 = link</description>
+        <event_name>x_acme_l1.invite_candidate</event_name>
+        <table>x_acme_l1_interview</table>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sysevent_register_9e0334840cfd5cff9b4392c18bd757a5</sys_update_name>
+        <sys_id>9e0334840cfd5cff9b4392c18bd757a5</sys_id>
+    </sysevent_register>
+</record_update>

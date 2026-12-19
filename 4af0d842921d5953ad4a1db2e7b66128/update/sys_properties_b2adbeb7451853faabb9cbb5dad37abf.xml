@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <description>LLM model name sent to the AI provider</description>
+        <name>x_acme_l1.model</name>
+        <type>string</type>
+        <value>REPLACE_WITH_MODEL_NAME</value>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sys_properties_b2adbeb7451853faabb9cbb5dad37abf</sys_update_name>
+        <sys_id>b2adbeb7451853faabb9cbb5dad37abf</sys_id>
+    </sys_properties>
+</record_update>

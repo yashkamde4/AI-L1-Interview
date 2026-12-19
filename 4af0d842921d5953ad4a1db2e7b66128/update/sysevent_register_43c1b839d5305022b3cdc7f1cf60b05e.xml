@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_register">
+    <sysevent_register action="INSERT_OR_UPDATE">
+        <description>Result email. parm1 = HR email, parm2 = summary text</description>
+        <event_name>x_acme_l1.result_ready</event_name>
+        <table>x_acme_l1_interview</table>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sysevent_register_43c1b839d5305022b3cdc7f1cf60b05e</sys_update_name>
+        <sys_id>43c1b839d5305022b3cdc7f1cf60b05e</sys_id>
+    </sysevent_register>
+</record_update>

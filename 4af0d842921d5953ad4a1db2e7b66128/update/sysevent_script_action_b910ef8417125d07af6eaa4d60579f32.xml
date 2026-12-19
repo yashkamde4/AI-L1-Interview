@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_script_action">
+    <sysevent_script_action action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <event_name>x_acme_l1.interview_completed</event_name>
+        <name>L1 evaluate and qualify</name>
+        <order>100</order>
+        <script><![CDATA[(function() {
+  var ai = new L1InterviewAI();
+  var cand = current.candidate.getRefRecord();
+  var hrEmail = cand.hr_owner.email.toString() || gs.getProperty('x_acme_l1.hr_notify_email', '');
+
+  current.state = 'evaluating';
+  current.update();
+
+  var qa = new GlideRecord('x_acme_l1_interview_qa');
+  qa.addQuery('interview', current.getUniqueValue());
+  qa.addQuery('evaluated', false);
+  qa.orderBy('sequence');
+  qa.query();
+  var review = 0, errors = 0;
+  while (qa.next()) {
+    try {
+      if (qa.getValue('answer_mode') == 'voice' && qa.getValue('transcription_status') == 'pending') {
+        ai.transcribeAnswer(qa);
+      }
+      var st = qa.getValue('transcription_status');
+      if (st == 'needs_review' || st == 'failed') { review++; continue; }
+      ai.evaluateAnswer(qa);
+    } catch (e) {
+      errors++;
+      gs.error('L1 evaluation failed for question ' + qa.getValue('sequence') + ': ' + e);
+    }
+  }
+
+  var result = null;
+  if (review === 0 && errors === 0) result = ai.finalizeInterview(current);
+
+  if (!result) {
+    current.state = 'evaluation_error';
+    current.ai_summary = review + ' answer(s) need HR review and ' + errors + ' failed evaluation(s). ' +
+      'Fix them (enter a transcript or score and tick Evaluated), then set State back to Completed to re-run.';
+    current.update();
+    gs.eventQueue('x_acme_l1.result_ready', current, hrEmail, 'Evaluation needs attention: ' + current.getValue('ai_summary'));
+    return;
+  }
+
+  cand.stage = (result == 'qualified') ? 'l1_qualified' : 'l1_not_qualified';
+  cand.update();
+  gs.eventQueue('x_acme_l1.result_ready', current, hrEmail,
+    cand.getValue('name') + ' - ' + (result == 'qualified' ? 'Qualified for L2' : 'Not qualified') +
+    ' (' + current.getValue('percentage') + '%). ' + current.getValue('ai_summary'));
+})();
+]]></script>
+        <synchronous>false</synchronous>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sysevent_script_action_b910ef8417125d07af6eaa4d60579f32</sys_update_name>
+        <sys_id>b910ef8417125d07af6eaa4d60579f32</sys_id>
+    </sysevent_script_action>
+</record_update>

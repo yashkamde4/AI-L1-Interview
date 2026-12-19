@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <advanced>true</advanced>
+        <collection>x_acme_l1_interview_candidate</collection>
+        <condition>current.stage == 'new'</condition>
+        <name>BR2 Create interview for eligible candidate</name>
+        <order>100</order>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+  var chk = new GlideRecord('x_acme_l1_interview');
+  chk.addQuery('candidate', current.getUniqueValue());
+  chk.setLimit(1);
+  chk.query();
+  if (chk.next()) return; // interview already exists
+
+  var i = new GlideRecord('x_acme_l1_interview');
+  i.initialize();
+  i.candidate = current.getUniqueValue();
+  i.state = 'invited';
+  i.token = GlideSecureRandomUtil.getSecureRandomString(40);
+  var exp = new GlideDateTime();
+  exp.addSeconds(parseInt(gs.getProperty('x_acme_l1.token_hours', '72'), 10) * 3600);
+  i.token_expires = exp;
+  var id = i.insert();
+
+  var iGr = new GlideRecord('x_acme_l1_interview');
+  if (iGr.get(id)) gs.eventQueue('x_acme_l1.interview_created', iGr, '', '');
+})(current, previous);
+]]></script>
+        <when>after</when>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sys_script_c2e2933eb46c5a24b63db445a9c38539</sys_update_name>
+        <sys_id>c2e2933eb46c5a24b63db445a9c38539</sys_id>
+    </sys_script>
+</record_update>

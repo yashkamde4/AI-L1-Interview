@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <description>Language code sent to the speech-to-text service</description>
+        <name>x_acme_l1.stt_language</name>
+        <type>string</type>
+        <value>en-IN</value>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sys_properties_287c7c8ee7fe5d7292dfcac7a992333d</sys_update_name>
+        <sys_id>287c7c8ee7fe5d7292dfcac7a992333d</sys_id>
+    </sys_properties>
+</record_update>

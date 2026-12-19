@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_row">
+    <sp_row action="INSERT_OR_UPDATE">
+        <order>0</order>
+        <sp_container display_value="l1_interview container">c1f8a628ae275dc2869cf6c24e0467f5</sp_container>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sp_row_ccdc022e722f509c9f8dfe7cfc1173aa</sys_update_name>
+        <sys_id>ccdc022e722f509c9f8dfe7cfc1173aa</sys_id>
+    </sp_row>
+</record_update>

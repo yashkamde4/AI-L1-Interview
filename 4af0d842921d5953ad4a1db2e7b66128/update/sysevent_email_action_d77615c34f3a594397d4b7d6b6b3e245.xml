@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_email_action">
+    <sysevent_email_action action="INSERT_OR_UPDATE">
+        <action_insert>false</action_insert>
+        <action_update>false</action_update>
+        <active>true</active>
+        <collection>x_acme_l1_interview</collection>
+        <content_type>text/html</content_type>
+        <event_name>x_acme_l1.result_ready</event_name>
+        <event_parm_1>true</event_parm_1>
+        <event_parm_2>false</event_parm_2>
+        <generation_type>event</generation_type>
+        <mandatory>false</mandatory>
+        <message_html><![CDATA[<p>AI L1 interview update for <b>${number}</b>:</p><p>${event.parm2}</p><p>Open the record in ServiceNow to review answers, scores and recordings.</p>]]></message_html>
+        <name>L1 Interview Result</name>
+        <send_self>true</send_self>
+        <subject>AI L1 interview result: ${number}</subject>
+        <weight>0</weight>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sysevent_email_action_d77615c34f3a594397d4b7d6b6b3e245</sys_update_name>
+        <sys_id>d77615c34f3a594397d4b7d6b6b3e245</sys_id>
+    </sysevent_email_action>
+</record_update>

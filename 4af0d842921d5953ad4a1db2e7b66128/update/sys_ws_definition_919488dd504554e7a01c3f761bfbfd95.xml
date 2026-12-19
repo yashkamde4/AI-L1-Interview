@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_definition">
+    <sys_ws_definition action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <base_uri>/api/x_acme_l1/l1_interview</base_uri>
+        <consumes>application/json</consumes>
+        <name>L1 Interview API</name>
+        <produces>application/json</produces>
+        <service_id>l1_interview</service_id>
+        <short_description>Candidate registration, result lookup and voice answer upload</short_description>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sys_ws_definition_919488dd504554e7a01c3f761bfbfd95</sys_update_name>
+        <sys_id>919488dd504554e7a01c3f761bfbfd95</sys_id>
+    </sys_ws_definition>
+</record_update>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_fix">
+    <sys_script_fix action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <description>Run once after commit to load sample fallback questions</description>
+        <name>L1 Setup - Seed question bank</name>
+        <script><![CDATA[// Run once after committing the update set: loads sample questions used as the AI fallback.
+(function() {
+var rows = [
+  ['junior', 'Java', 'What is the difference between an abstract class and an interface in Java?', 'interface defines contract; abstract class can hold state and constructors; multiple interface implementation; default methods'],
+  ['junior', 'Java', 'Why is String immutable in Java and what are the benefits?', 'string pool; thread safety; safe as hash key; security'],
+  ['junior', 'Java', 'What is the difference between checked and unchecked exceptions?', 'checked must be handled or declared; unchecked are runtime exceptions; examples'],
+  ['junior', 'Java', 'What is the difference between HashMap and ConcurrentHashMap?', 'HashMap not thread safe; ConcurrentHashMap segment or bin level locking; null handling'],
+  ['junior', 'SQL', 'Explain INNER JOIN versus LEFT JOIN with an example.', 'inner returns matching rows only; left returns all left rows with nulls; example'],
+  ['junior', 'SQL', 'How would you find duplicate email addresses in a table?', 'GROUP BY email; HAVING COUNT greater than 1'],
+  ['junior', 'REST', 'What do HTTP status codes 200, 201, 400, 401, 403, 404 and 500 mean?', 'success; created; bad request; unauthenticated; forbidden; not found; server error'],
+  ['junior', 'General', 'An API is slow in production. How would you investigate?', 'logs and metrics; slow queries; caching; profiling; recent changes'],
+  ['junior', 'General', 'How can you prevent SQL injection?', 'parameterised queries; input validation; least privilege; avoid string concatenation'],
+  ['junior', 'General', 'You see a NullPointerException in a log. What steps do you take?', 'read stack trace; locate line; find null source; null checks or Optional; add test'],
+  ['mid', 'Java', 'Explain how HashMap works internally.', 'hashing; buckets; collisions; equals and hashCode; resize; treeification'],
+  ['mid', 'Java', 'What is the difference between synchronized and volatile?', 'mutual exclusion vs visibility; no atomicity for volatile; use cases'],
+  ['mid', 'SQL', 'What is an index and when can it hurt performance?', 'speeds reads; slows writes; storage cost; low selectivity; too many indexes'],
+  ['mid', 'SQL', 'Explain database transactions and ACID.', 'atomicity; consistency; isolation; durability; commit and rollback'],
+  ['mid', 'REST', 'What makes an HTTP method idempotent? Give examples.', 'same result on repeat; GET PUT DELETE idempotent; POST is not'],
+  ['mid', 'REST', 'How would you design pagination and versioning for a REST API?', 'limit and offset or cursor; URL or header versioning; backward compatibility'],
+  ['mid', 'Design', 'Explain caching and one strategy for cache invalidation.', 'reduce load and latency; TTL; write-through; explicit invalidation; staleness trade-off'],
+  ['mid', 'General', 'A deployment causes errors in production. How do you respond?', 'rollback or mitigate; check logs and metrics; identify change; root cause analysis; prevention'],
+  ['mid', 'General', 'How do you approach writing unit tests for a new function?', 'happy path; edge cases; mocks for dependencies; readable assertions; coverage'],
+  ['mid', 'Security', 'How would you securely store user passwords?', 'salted hash; bcrypt or argon2; never plain text; rate limiting; MFA']
+];
+
+  var added = 0;
+  rows.forEach(function(r) {
+    var g = new GlideRecord('x_acme_l1_question_bank');
+    g.addQuery('question', r[2]);
+    g.query();
+    if (g.next()) return;
+    g.initialize();
+    g.level = r[0];
+    g.skill = r[1];
+    g.question = r[2];
+    g.key_points = r[3];
+    g.insert();
+    added++;
+  });
+  gs.info('L1 question bank rows added: ' + added);
+})();
+]]></script>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sys_script_fix_8ccb88a58d095448937387e56db7a809</sys_update_name>
+        <sys_id>8ccb88a58d095448937387e56db7a809</sys_id>
+    </sys_script_fix>
+</record_update>

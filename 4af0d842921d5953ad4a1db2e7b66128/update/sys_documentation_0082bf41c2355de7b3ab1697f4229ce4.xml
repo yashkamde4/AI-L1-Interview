@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_documentation">
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>topic</element>
+        <label>Topic</label>
+        <language>en</language>
+        <name>x_acme_l1_interview_qa</name>
+        <plural>Topic</plural>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sys_documentation_0082bf41c2355de7b3ab1697f4229ce4</sys_update_name>
+        <sys_id>0082bf41c2355de7b3ab1697f4229ce4</sys_id>
+    </sys_documentation>
+</record_update>

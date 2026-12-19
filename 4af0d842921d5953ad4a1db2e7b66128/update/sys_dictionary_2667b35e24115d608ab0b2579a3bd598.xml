@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_dictionary">
+    <sys_dictionary action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <choice>1</choice>
+        <column_label>Level</column_label>
+        <default_value>junior</default_value>
+        <display>false</display>
+        <element>level</element>
+        <internal_type display_value="string">string</internal_type>
+        <mandatory>true</mandatory>
+        <max_length>40</max_length>
+        <name>x_acme_l1_question_bank</name>
+        <read_only>false</read_only>
+        <sys_name>Level</sys_name>
+        <unique>false</unique>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sys_dictionary_2667b35e24115d608ab0b2579a3bd598</sys_update_name>
+        <sys_id>2667b35e24115d608ab0b2579a3bd598</sys_id>
+    </sys_dictionary>
+</record_update>

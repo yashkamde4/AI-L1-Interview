@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json</consumes>
+        <http_method>POST</http_method>
+        <name>Submit answer (voice or text)</name>
+        <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+  // Public endpoint: every call is authorised by the interview token.
+  var b = request.body.data;
+  var ai = new L1InterviewAI();
+  var intGr = ai.validateToken(b.token);
+  if (!intGr) { response.setStatus(401); return { error: 'Invalid or expired link' }; }
+
+  var seq = parseInt(b.sequence, 10);
+  var qa = new GlideRecord('x_acme_l1_interview_qa');
+  qa.addQuery('interview', intGr.getUniqueValue());
+  qa.addQuery('sequence', seq);
+  qa.query();
+  if (!qa.next()) { response.setStatus(404); return { error: 'Question not found' }; }
+  if (qa.getValue('answer_mode')) { response.setStatus(409); return { error: 'Question already answered' }; }
+  if (!b.answer_text && !b.audio_base64) { response.setStatus(400); return { error: 'No answer supplied' }; }
+
+  var cand = intGr.candidate.getRefRecord();
+  var consented = cand.consent_given.toString() == 'true';
+  if (!consented && !b.consent) { response.setStatus(403); return { error: 'Consent required' }; }
+  if (!consented) {
+    cand.consent_given = true;
+    cand.consent_timestamp = new GlideDateTime();
+    cand.stage = 'l1_in_progress';
+    cand.update();
+  }
+  if (intGr.getValue('state') == 'invited') {
+    intGr.state = 'in_progress';
+    intGr.started_at = new GlideDateTime();
+  }
+
+  if (b.answer_text) {
+    qa.answer = String(b.answer_text).substring(0, 4000);
+    qa.answer_mode = 'text';
+    qa.update();
+  } else {
+    new GlideSysAttachment().writeBase64(qa, 'answer_' + seq + '.webm', b.mime || 'audio/webm', b.audio_base64);
+    qa.answer_mode = 'voice';
+    qa.duration_sec = b.duration_sec || 0;
+    qa.transcription_status = 'pending';
+    qa.update();
+    ai.transcribeAnswer(qa);
+  }
+
+  var ga = new GlideAggregate('x_acme_l1_interview_qa');
+  ga.addQuery('interview', intGr.getUniqueValue());
+  ga.addNotNullQuery('answer_mode');
+  ga.addAggregate('COUNT');
+  ga.query();
+  var n = ga.next() ? parseInt(ga.getAggregate('COUNT'), 10) : 0;
+  intGr.questions_answered = n;
+  if (n >= ai.QN) {
+    intGr.state = 'completed';
+    intGr.completed_at = new GlideDateTime();
+  }
+  intGr.update();
+  return { saved: true, answered: n, total: ai.QN, finished: n >= ai.QN };
+})(request, response);
+]]></operation_script>
+        <operation_uri>/api/x_acme_l1/l1_interview/voice/answer</operation_uri>
+        <produces>application/json</produces>
+        <relative_path>/voice/answer</relative_path>
+        <requires_acl_authorization>false</requires_acl_authorization>
+        <requires_authentication>false</requires_authentication>
+        <web_service_definition display_value="L1 Interview API">919488dd504554e7a01c3f761bfbfd95</web_service_definition>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sys_ws_operation_e74c8ad72ce053c78e41b4e4077053e3</sys_update_name>
+        <sys_id>e74c8ad72ce053c78e41b4e4077053e3</sys_id>
+    </sys_ws_operation>
+</record_update>

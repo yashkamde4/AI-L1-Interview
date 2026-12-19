@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_documentation">
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element/>
+        <label>AI L1 Candidate</label>
+        <language>en</language>
+        <name>x_acme_l1_interview_candidate</name>
+        <plural>AI L1 Candidates</plural>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sys_documentation_fdfe10cd23565ecd9196dde9ad8d14ca</sys_update_name>
+        <sys_id>fdfe10cd23565ecd9196dde9ad8d14ca</sys_id>
+    </sys_documentation>
+</record_update>

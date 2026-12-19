@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_dictionary">
+    <sys_dictionary action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <choice>0</choice>
+        <column_label>Interview</column_label>
+        <default_value/>
+        <display>false</display>
+        <element>interview</element>
+        <internal_type display_value="reference">reference</internal_type>
+        <mandatory>true</mandatory>
+        <max_length>32</max_length>
+        <name>x_acme_l1_interview_qa</name>
+        <read_only>false</read_only>
+        <sys_name>Interview</sys_name>
+        <unique>false</unique>
+        <reference display_value="AI L1 Interview">x_acme_l1_interview</reference>
+        <reference_cascade_rule>delete</reference_cascade_rule>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sys_dictionary_d33dfb274488517c88448dea9a55ffa0</sys_update_name>
+        <sys_id>d33dfb274488517c88448dea9a55ffa0</sys_id>
+    </sys_dictionary>
+</record_update>

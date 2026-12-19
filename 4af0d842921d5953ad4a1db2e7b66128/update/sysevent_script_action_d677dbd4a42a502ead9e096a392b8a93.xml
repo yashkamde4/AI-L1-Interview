@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_script_action">
+    <sysevent_script_action action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <event_name>x_acme_l1.interview_created</event_name>
+        <name>L1 generate questions and invite</name>
+        <order>100</order>
+        <script><![CDATA[(function() {
+  var ai = new L1InterviewAI();
+  var cand = current.candidate.getRefRecord();
+  try {
+    ai.generateQuestions(current);
+  } catch (e) {
+    gs.error('L1 question generation failed for ' + current.getValue('number') + ': ' + e);
+    current.ai_summary = 'Question generation failed: ' + e;
+    current.update();
+    return;
+  }
+  cand.stage = 'invited';
+  cand.update();
+  var link = gs.getProperty('glide.servlet.uri') + gs.getProperty('x_acme_l1.portal_suffix', 'sp') +
+    '?id=l1_interview&token=' + current.getValue('token');
+  gs.eventQueue('x_acme_l1.invite_candidate', current, cand.getValue('email'), link);
+})();
+]]></script>
+        <synchronous>false</synchronous>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_update_name>sysevent_script_action_d677dbd4a42a502ead9e096a392b8a93</sys_update_name>
+        <sys_id>d677dbd4a42a502ead9e096a392b8a93</sys_id>
+    </sysevent_script_action>
+</record_update>
