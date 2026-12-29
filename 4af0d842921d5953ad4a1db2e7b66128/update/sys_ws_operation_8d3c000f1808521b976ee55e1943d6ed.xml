@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl/>
+        <http_method>POST</http_method>
+        <name>Register candidate</name>
+        <operation_script><![CDATA[(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+  var b = request.body.data;
+  if (!b || !b.name || !b.email || b.total_experience === undefined) {
+    response.setStatus(400);
+    return { error: 'name, email and total_experience are required' };
+  }
+  var c = new GlideRecord('x_acme_l1_interview_candidate');
+  c.initialize();
+  c.name = b.name;
+  c.email = b.email;
+  c.phone = b.phone || '';
+  c.position = b.position || '';
+  c.skills = Array.isArray(b.skills) ? b.skills.join(', ') : (b.skills || '');
+  c.total_experience = b.total_experience;
+  var id = c.insert();
+  response.setStatus(201);
+  return { number: c.getValue('number'), sys_id: id, stage: c.getValue('stage') };
+})(request, response);
+]]></operation_script>
+        <operation_uri>/api/l1_interview/candidate</operation_uri>
+        <produces>application/json</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/candidate</relative_path>
+        <request_example/>
+        <requires_acl_authorization>false</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description/>
+        <support_trailing_slash>false</support_trailing_slash>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 17:43:27</sys_created_on>
+        <sys_id>8d3c000f1808521b976ee55e1943d6ed</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Register candidate</sys_name>
+        <sys_package display_value="AI L1 Interview" source="NULL">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_update_name>sys_ws_operation_8d3c000f1808521b976ee55e1943d6ed</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 17:43:27</sys_updated_on>
+        <web_service_definition display_value="L1 Interview API">919488dd504554e7a01c3f761bfbfd95</web_service_definition>
+        <web_service_version/>
+    </sys_ws_operation>
+</record_update>

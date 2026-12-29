@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_instance">
+    <sp_instance action="INSERT_OR_UPDATE">
+        <active>false</active>
+        <advanced_placeholder_dimensions>false</advanced_placeholder_dimensions>
+        <async_load>false</async_load>
+        <async_load_device_type/>
+        <async_load_trigger/>
+        <class_name/>
+        <color/>
+        <css/>
+        <glyph/>
+        <id/>
+        <order>0</order>
+        <placeholder_dimensions/>
+        <placeholder_dimensions_script/>
+        <placeholder_template/>
+        <preserve_placeholder_size>false</preserve_placeholder_size>
+        <roles/>
+        <short_description/>
+        <size/>
+        <sp_column display_value="1">8047648eed0d595995fa553b7a14a731</sp_column>
+        <sp_widget display_value="L1 Voice Interview">35c996ecda9d55b5a23db4f4e7bc0238</sp_widget>
+        <sys_class_name>sp_instance</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 17:43:22</sys_created_on>
+        <sys_id>afd2d2c2ef2f53c89ccf5961dcd9208e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="AI L1 Interview" source="NULL">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_update_name>sp_instance_afd2d2c2ef2f53c89ccf5961dcd9208e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 17:43:22</sys_updated_on>
+        <title/>
+        <url/>
+        <widget_parameters/>
+    </sp_instance>
+    <sys_translated_text action="delete_multiple" query="documentkey=afd2d2c2ef2f53c89ccf5961dcd9208e"/>
+</record_update>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category/>
+        <client_script><![CDATA[api.controller = function($scope, $window, $http) {
+  var c = this;
+  var token = (new URLSearchParams($window.location.search)).get('token');
+  var rec, chunks = [], timer;
+  c.stage = 'consent';
+  c.idx = c.data.answered || 0;
+  c.consent = false; c.recording = false; c.busy = false; c.blob = null;
+  c.seconds = 0; c.error = ''; c.rerecorded = false; c.typed = false; c.text = '';
+  var MAX = c.data.max_sec || 120;
+
+  c.begin = function() {
+    if (!c.consent) return;
+    if (c.idx >= c.data.questions.length) { c.stage = 'done'; return; }
+    c.stage = 'question';
+    c.speak();
+  };
+
+  c.speak = function() {
+    var q = c.data.questions[c.idx];
+    if (q && $window.speechSynthesis) {
+      $window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(q.question);
+      u.lang = 'en-IN';
+      $window.speechSynthesis.speak(u);
+    }
+  };
+
+  c.start = function() {
+    c.error = '';
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+      chunks = [];
+      rec = new MediaRecorder(stream);
+      rec.ondataavailable = function(e) { chunks.push(e.data); };
+      rec.onstop = function() {
+        stream.getTracks().forEach(function(t) { t.stop(); });
+        $scope.$apply(function() { c.blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' }); });
+      };
+      rec.start();
+      $scope.$apply(function() { c.recording = true; c.seconds = 0; });
+      timer = setInterval(function() {
+        $scope.$apply(function() { c.seconds++; if (c.seconds >= MAX) c.stop(); });
+      }, 1000);
+    }).catch(function() {
+      $scope.$apply(function() {
+        c.error = 'Microphone not available. Allow microphone access, or type your answer instead.';
+      });
+    });
+  };
+
+  c.stop = function() {
+    clearInterval(timer);
+    c.recording = false;
+    if (rec && rec.state !== 'inactive') rec.stop();
+  };
+
+  c.redo = function() { c.blob = null; c.rerecorded = true; c.start(); };
+
+  function post(body) {
+    body.token = token;
+    body.sequence = c.data.questions[c.idx].seq;
+    body.consent = true;
+    return $http.post('/api/x_acme_l1/l1_interview/voice/answer', body).then(function(r) {
+      c.busy = false; c.blob = null; c.text = ''; c.rerecorded = false; c.typed = false;
+      if (r.data.result && r.data.result.finished) { c.stage = 'done'; return; }
+      c.idx++;
+      if (c.idx >= c.data.questions.length) c.stage = 'done'; else c.speak();
+    }, function(err) {
+      c.busy = false;
+      c.error = (err.data && err.data.error && err.data.error.message) || 'Could not save your answer. Please try again.';
+    });
+  }
+
+  c.submit = function() {
+    c.busy = true; c.error = '';
+    if (c.typed) { post({ answer_text: c.text }); return; }
+    var reader = new FileReader();
+    reader.onloadend = function() {
+      var b64 = String(reader.result).split(',')[1];
+      post({ audio_base64: b64, mime: c.blob.type, duration_sec: c.seconds });
+    };
+    reader.readAsDataURL(c.blob);
+  };
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.l1-wrap { max-width: 720px; margin: 24px auto; padding: 20px; }
+.l1-q { font-size: 18px; font-weight: 600; margin: 12px 0; }
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>l1_voice_interview</id>
+        <internal>false</internal>
+        <link/>
+        <name>L1 Voice Interview</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.valid = false;
+  var ai = new L1InterviewAI();
+  var intGr = ai.validateToken($sp.getParameter('token'));
+  if (!intGr) return;
+  data.valid = true;
+  data.max_sec = parseInt(gs.getProperty('x_acme_l1.max_answer_sec', '120'), 10);
+  data.candidate_name = intGr.candidate.name.toString();
+  data.questions = [];
+  data.answered = 0;
+  var qa = new GlideRecord('x_acme_l1_interview_qa');
+  qa.addQuery('interview', intGr.getUniqueValue());
+  qa.orderBy('sequence');
+  qa.query();
+  while (qa.next()) {
+    data.questions.push({ seq: parseInt(qa.getValue('sequence'), 10), question: qa.getValue('question') });
+    if (qa.getValue('answer_mode')) data.answered++;
+  }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 17:43:22</sys_created_on>
+        <sys_id>35c996ecda9d55b5a23db4f4e7bc0238</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>L1 Voice Interview</sys_name>
+        <sys_package display_value="AI L1 Interview" source="NULL">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_update_name>sp_widget_35c996ecda9d55b5a23db4f4e7bc0238</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 17:43:22</sys_updated_on>
+        <template><![CDATA[<div class="l1-wrap">
+  <div ng-if="!c.data.valid" class="alert alert-warning">This interview link is invalid or has expired. Please contact HR.</div>
+  <div ng-if="c.data.valid">
+    <h3>AI Technical Interview</h3>
+
+    <div ng-if="c.stage=='consent'">
+      <p>Hello {{c.data.candidate_name}}. You will hear {{c.data.questions.length}} technical questions and answer each one by speaking.
+         Each answer can be up to {{c.data.max_sec}} seconds. Please use a quiet place and do not use outside help.</p>
+      <p>Your voice recordings and their transcripts are stored securely and evaluated by an AI system. HR reviews the outcome.</p>
+      <label><input type="checkbox" ng-model="c.consent"/> I consent to the recording and AI evaluation of my answers.</label>
+      <br/><br/>
+      <button class="btn btn-primary" ng-disabled="!c.consent" ng-click="c.begin()">Start interview</button>
+    </div>
+
+    <div ng-if="c.stage=='question'">
+      <h4>Question {{c.idx + 1}} of {{c.data.questions.length}}</h4>
+      <p class="l1-q">{{c.data.questions[c.idx].question}}</p>
+      <button class="btn btn-default" ng-click="c.speak()">Replay question</button>
+      <hr/>
+      <div ng-if="!c.typed">
+        <button class="btn btn-primary" ng-if="!c.recording &amp;&amp; !c.blob" ng-click="c.start()">Start answering</button>
+        <button class="btn btn-danger" ng-if="c.recording" ng-click="c.stop()">Stop ({{c.seconds}}s / {{c.data.max_sec}}s)</button>
+        <span ng-if="c.blob &amp;&amp; !c.recording">
+          <button class="btn btn-success" ng-disabled="c.busy" ng-click="c.submit()">Submit answer</button>
+          <button class="btn btn-default" ng-disabled="c.busy || c.rerecorded" ng-click="c.redo()">Re-record (once)</button>
+        </span>
+        <p><a href="" ng-click="c.typed=true">I cannot use my microphone: type my answer instead</a></p>
+      </div>
+      <div ng-if="c.typed">
+        <textarea class="form-control" rows="6" ng-model="c.text" placeholder="Type your answer"></textarea><br/>
+        <button class="btn btn-success" ng-disabled="c.busy || !c.text" ng-click="c.submit()">Submit answer</button>
+      </div>
+      <p class="text-danger" ng-if="c.error">{{c.error}}</p>
+    </div>
+
+    <div ng-if="c.stage=='done'">
+      <h4>Thank you!</h4>
+      <p>Your interview is complete. HR will contact you about the next steps.</p>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

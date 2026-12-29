@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_fix">
+    <sys_script_fix action="INSERT_OR_UPDATE">
+        <before>false</before>
+        <description>Run once after commit to create ACLs</description>
+        <name>L1 Setup - Create ACLs</name>
+        <record_for_rollback>false</record_for_rollback>
+        <script><![CDATA[// Run once after committing the update set: creates ACLs (they reference system operation records by id).
+(function() {
+  var SCOPE = 'x_acme_l1';
+  var T_CAND = 'x_acme_l1_interview_candidate', T_INT = 'x_acme_l1_interview',
+      T_QA = 'x_acme_l1_interview_qa', T_BANK = 'x_acme_l1_question_bank';
+
+  function opId(name) {
+    var o = new GlideRecord('sys_security_operation');
+    o.addQuery('name', name);
+    o.query();
+    return o.next() ? o.getUniqueValue() : null;
+  }
+  function roleId(n) {
+    var r = new GlideRecord('sys_user_role');
+    r.addQuery('name', SCOPE + '.' + n);
+    r.query();
+    return r.next() ? r.getUniqueValue() : null;
+  }
+  function ensureAcl(name, opName, roles) {
+    var a = new GlideRecord('sys_security_acl');
+    a.addQuery('name', name);
+    a.addQuery('operation', opId(opName));
+    a.addQuery('type', 'record');
+    a.query();
+    var id;
+    if (a.next()) {
+      id = a.getUniqueValue();
+    } else {
+      a.initialize();
+      a.name = name;
+      a.operation = opId(opName);
+      a.type = 'record';
+      a.admin_overrides = true;
+      a.active = true;
+      a.description = 'AI L1 Interview: ' + opName + ' on ' + name;
+      id = a.insert();
+    }
+    roles.forEach(function(r) {
+      var m = new GlideRecord('sys_security_acl_role');
+      m.addQuery('sys_security_acl', id);
+      m.addQuery('sys_user_role', roleId(r));
+      m.query();
+      if (!m.next()) {
+        m.initialize();
+        m.sys_security_acl = id;
+        m.sys_user_role = roleId(r);
+        m.insert();
+      }
+    });
+    gs.info('L1 ACL ready: ' + name + ' [' + opName + ']');
+  }
+
+  var ALL = ['hr_admin', 'recruiter', 'ai_service'];
+  var ADMIN = ['hr_admin', 'ai_service'];
+  // Candidates: recruiters can create and edit
+  ['read', 'write', 'create'].forEach(function(op) { ensureAcl(T_CAND, op, ALL); });
+  ensureAcl(T_CAND, 'delete', ['hr_admin']);
+  // Interviews and answers: recruiters read-only
+  [T_INT, T_QA].forEach(function(t) {
+    ensureAcl(t, 'read', ALL);
+    ['write', 'create', 'delete'].forEach(function(op) { ensureAcl(t, op, ADMIN); });
+  });
+  // Question bank
+  ensureAcl(T_BANK, 'read', ALL);
+  ['write', 'create', 'delete'].forEach(function(op) { ensureAcl(T_BANK, op, ['hr_admin']); });
+  // Sensitive fields
+  ensureAcl(T_QA + '.key_points', 'read', ADMIN);
+  ensureAcl(T_INT + '.token', 'read', ADMIN);
+  ensureAcl(T_INT + '.hr_override', 'write', ['hr_admin']);
+  gs.info('L1 ACL setup complete');
+})();
+]]></script>
+        <sys_class_name>sys_script_fix</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 17:43:26</sys_created_on>
+        <sys_id>da10d60916b959f990fddcb081d913b5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>L1 Setup - Create ACLs</sys_name>
+        <sys_package display_value="AI L1 Interview" source="NULL">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_update_name>sys_script_fix_da10d60916b959f990fddcb081d913b5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 17:43:26</sys_updated_on>
+        <unloadable>false</unloadable>
+    </sys_script_fix>
+</record_update>

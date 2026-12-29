@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="ai_feedback" label="AI feedback" language="en" table="x_acme_l1_interview_qa">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>ai_feedback</element>
+            <help/>
+            <hint/>
+            <label>AI feedback</label>
+            <language>en</language>
+            <name>x_acme_l1_interview_qa</name>
+            <plural>AI feedback</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-19 17:43:05</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>AI feedback</sys_name>
+            <sys_package display_value="AI L1 Interview" source="NULL">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+            <sys_update_name>sys_documentation_bef166a9cf545a58808e8a78e367f0f5</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-19 17:43:05</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>
