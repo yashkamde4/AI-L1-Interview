@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_fix">
     <sys_script_fix action="INSERT_OR_UPDATE">
-        <active>true</active>
+        <before>false</before>
         <description>Run once after commit to load sample fallback questions</description>
         <name>L1 Setup - Seed question bank</name>
+        <record_for_rollback>false</record_for_rollback>
         <script><![CDATA[// Run once after committing the update set: loads sample questions used as the AI fallback.
 (function() {
 var rows = [
@@ -45,9 +46,18 @@ var rows = [
   gs.info('L1 question bank rows added: ' + added);
 })();
 ]]></script>
-        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
-        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
-        <sys_update_name>sys_script_fix_8ccb88a58d095448937387e56db7a809</sys_update_name>
+        <sys_class_name>sys_script_fix</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 17:43:26</sys_created_on>
         <sys_id>8ccb88a58d095448937387e56db7a809</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>L1 Setup - Seed question bank</sys_name>
+        <sys_package display_value="AI L1 Interview" source="NULL">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_update_name>sys_script_fix_8ccb88a58d095448937387e56db7a809</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 17:43:26</sys_updated_on>
+        <unloadable>false</unloadable>
     </sys_script_fix>
 </record_update>

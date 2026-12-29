@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="4ae86966f08d53b0a8ed705eb048048d" label="AI L1 Interview Q&amp;A" name="x_acme_l1_interview_qa" type="collection">
+        <element label="Topic" max_length="100" name="topic" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Sequence" max_length="40" name="sequence" type="integer"/>
+        <element label="Expected key points" max_length="2000" name="key_points" type="string"/>
+        <element label="Answer / transcript" max_length="4000" name="answer" type="string"/>
+        <element label="AI feedback" max_length="1000" name="ai_feedback" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Duration (sec)" max_length="40" name="duration_sec" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" label="Accuracy (0-10)" max_length="40" name="accuracy" type="integer"/>
+        <element display="true" label="Question" max_length="1000" name="question" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Score (0-10)" max_length="20" name="score" type="decimal"/>
+        <element attributes="edge_encryption_enabled=true" label="Completeness (0-10)" max_length="40" name="completeness" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" label="Relevance (0-10)" max_length="40" name="relevance" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" label="Evaluated" max_length="40" name="evaluated" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Interview" mandatory="true" max_length="32" name="interview" reference="x_acme_l1_interview" reference_cascade_rule="delete" type="reference"/>
+        <element choice="1" label="Answer mode" max_length="40" name="answer_mode" type="string">
+            <choice/>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Speech-to-text confidence" max_length="20" name="stt_confidence" type="decimal"/>
+        <element choice="1" label="Transcription status" max_length="40" name="transcription_status" type="string">
+            <choice/>
+        </element>
+        <index name="index">
+            <element name="interview"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="d165e58ac9ff57059483dfffe70e1aa7" label="AI L1 Candidate" name="x_acme_l1_interview_candidate" type="collection">
+        <element attributes="edge_encryption_enabled=true" label="Email" mandatory="true" max_length="100" name="email" type="email"/>
+        <element label="Skills (comma separated)" max_length="255" name="skills" type="string"/>
+        <element choice="1" default="new" label="Stage" max_length="40" name="stage" type="string">
+            <choice/>
+        </element>
+        <element attributes="edge_encryption_enabled=true" label="Total experience (years)" mandatory="true" max_length="20" name="total_experience" type="decimal"/>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Position" max_length="100" name="position" type="string"/>
+        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="HR owner" max_length="32" name="hr_owner" reference="sys_user" type="reference"/>
+        <element attributes="edge_encryption_enabled=true" label="Consent given" max_length="40" name="consent_given" type="boolean"/>
+        <element label="Consent timestamp" max_length="40" name="consent_timestamp" type="glide_date_time"/>
+        <element label="Phone" max_length="40" name="phone" type="string"/>
+        <index name="index">
+            <element name="hr_owner"/>
+        </index>
+    </element>
+</database>

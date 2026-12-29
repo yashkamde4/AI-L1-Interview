@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="b846f56a9e705936b190136188501ba0" label="AI L1 Interview" name="x_acme_l1_interview" type="collection">
+        <element choice="1" default="invited" label="State" max_length="40" name="state" type="string">
+            <choice/>
+        </element>
+        <element label="Token expires" max_length="40" name="token_expires" type="glide_date_time"/>
+        <element attributes="edge_encryption_enabled=true" default="0" label="Questions answered" max_length="40" name="questions_answered" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" label="Percentage" max_length="20" name="percentage" type="decimal"/>
+        <element label="Completed at" max_length="40" name="completed_at" type="glide_date_time"/>
+        <element label="Override reason" max_length="255" name="override_reason" type="string"/>
+        <element label="Token" max_length="40" name="token" type="string"/>
+        <element label="AI summary" max_length="4000" name="ai_summary" type="string"/>
+        <element choice="1" default="none" label="HR override" max_length="40" name="hr_override" type="string">
+            <choice/>
+        </element>
+        <element label="Started at" max_length="40" name="started_at" type="glide_date_time"/>
+        <element default="javascript:global.getNextObjNumberPadded();" display="true" label="Number" max_length="40" name="number" type="string"/>
+        <element attributes="edge_encryption_enabled=true" label="Total score (out of 100)" max_length="20" name="total_score" type="decimal"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Candidate" mandatory="true" max_length="32" name="candidate" reference="x_acme_l1_interview_candidate" type="reference"/>
+        <element choice="1" default="pending" label="Result" max_length="40" name="result" type="string">
+            <choice/>
+        </element>
+        <index name="index">
+            <element name="candidate"/>
+        </index>
+    </element>
+</database>

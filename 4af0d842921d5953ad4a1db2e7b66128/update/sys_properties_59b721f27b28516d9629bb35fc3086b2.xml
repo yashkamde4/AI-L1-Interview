@@ -1,12 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
     <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
         <description>Number of questions per interview</description>
+        <ignore_cache>false</ignore_cache>
+        <is_private>false</is_private>
         <name>x_acme_l1.question_count</name>
+        <read_roles/>
+        <suffix/>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 17:43:25</sys_created_on>
+        <sys_id>59b721f27b28516d9629bb35fc3086b2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_acme_l1.question_count</sys_name>
+        <sys_package display_value="AI L1 Interview" source="NULL">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_update_name>sys_properties_59b721f27b28516d9629bb35fc3086b2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 17:43:25</sys_updated_on>
         <type>integer</type>
         <value>10</value>
-        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
-        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
-        <sys_update_name>sys_properties_59b721f27b28516d9629bb35fc3086b2</sys_update_name>
-        <sys_id>59b721f27b28516d9629bb35fc3086b2</sys_id>
+        <write_roles/>
     </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=59b721f27b28516d9629bb35fc3086b2"/>
 </record_update>

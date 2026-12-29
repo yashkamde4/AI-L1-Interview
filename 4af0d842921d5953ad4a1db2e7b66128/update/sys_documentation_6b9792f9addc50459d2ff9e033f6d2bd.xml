@@ -1,13 +1,26 @@
-<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_documentation">
-    <sys_documentation action="INSERT_OR_UPDATE">
-        <element>answer_mode</element>
-        <label>Answer mode</label>
-        <language>en</language>
-        <name>x_acme_l1_interview_qa</name>
-        <plural>Answer mode</plural>
-        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
-        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
-        <sys_update_name>sys_documentation_6b9792f9addc50459d2ff9e033f6d2bd</sys_update_name>
-        <sys_id>6b9792f9addc50459d2ff9e033f6d2bd</sys_id>
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="answer_mode" label="Answer mode" language="en" table="x_acme_l1_interview_qa">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>answer_mode</element>
+            <help/>
+            <hint/>
+            <label>Answer mode</label>
+            <language>en</language>
+            <name>x_acme_l1_interview_qa</name>
+            <plural>Answer mode</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-19 17:43:05</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Answer mode</sys_name>
+            <sys_package display_value="AI L1 Interview" source="NULL">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+            <sys_update_name>sys_documentation_6b9792f9addc50459d2ff9e033f6d2bd</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-19 17:43:05</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
     </sys_documentation>
 </record_update>

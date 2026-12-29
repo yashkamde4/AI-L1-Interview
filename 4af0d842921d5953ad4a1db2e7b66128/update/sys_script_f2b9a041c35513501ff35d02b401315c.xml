@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_acme_l1_interview</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>BR6 Ensure interview token</name>
+        <order>50</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+  if (current.getValue('token')) return;
+  var t = '';
+  try {
+    t = String(GlideSecureRandomUtil.getSecureRandomString(40));
+  } catch (e) {
+    gs.error('L1 token generation error: ' + e);
+  }
+  if (!t || t == 'undefined' || t == 'null') {
+    t = (gs.generateGUID() + gs.generateGUID()).substring(0, 40);
+  }
+  current.token = t;
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 18:18:51</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>f2b9a041c35513501ff35d02b401315c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>BR6 Ensure interview token</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="AI L1 Interview" source="NULL">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_update_name>sys_script_f2b9a041c35513501ff35d02b401315c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-20 07:50:46</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=f2b9a041c35513501ff35d02b401315c"/>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>f2b9a041c35513501ff35d02b401315c</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 18:18:50</sys_created_on>
+        <sys_id>d8e96441c35513501ff35d02b40131a1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 18:18:50</sys_updated_on>
+        <table>sys_script</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

@@ -1,13 +1,26 @@
-<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_documentation">
-    <sys_documentation action="INSERT_OR_UPDATE">
-        <element>stt_confidence</element>
-        <label>Speech-to-text confidence</label>
-        <language>en</language>
-        <name>x_acme_l1_interview_qa</name>
-        <plural>Speech-to-text confidence</plural>
-        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
-        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
-        <sys_update_name>sys_documentation_f9ca8c2f2b585904a8fb4dafcf9c3998</sys_update_name>
-        <sys_id>f9ca8c2f2b585904a8fb4dafcf9c3998</sys_id>
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="stt_confidence" label="Speech-to-text confidence" language="en" table="x_acme_l1_interview_qa">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>stt_confidence</element>
+            <help/>
+            <hint/>
+            <label>Speech-to-text confidence</label>
+            <language>en</language>
+            <name>x_acme_l1_interview_qa</name>
+            <plural>Speech-to-text confidence</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-19 17:43:06</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Speech-to-text confidence</sys_name>
+            <sys_package display_value="AI L1 Interview" source="NULL">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+            <sys_update_name>sys_documentation_f9ca8c2f2b585904a8fb4dafcf9c3998</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-19 17:43:06</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
     </sys_documentation>
 </record_update>

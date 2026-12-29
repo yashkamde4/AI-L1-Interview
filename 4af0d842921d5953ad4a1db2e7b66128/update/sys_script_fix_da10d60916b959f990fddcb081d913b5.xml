@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_fix">
     <sys_script_fix action="INSERT_OR_UPDATE">
-        <active>true</active>
+        <before>false</before>
         <description>Run once after commit to create ACLs</description>
         <name>L1 Setup - Create ACLs</name>
+        <record_for_rollback>false</record_for_rollback>
         <script><![CDATA[// Run once after committing the update set: creates ACLs (they reference system operation records by id).
 (function() {
   var SCOPE = 'x_acme_l1';
@@ -75,9 +76,18 @@
   gs.info('L1 ACL setup complete');
 })();
 ]]></script>
-        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
-        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
-        <sys_update_name>sys_script_fix_da10d60916b959f990fddcb081d913b5</sys_update_name>
+        <sys_class_name>sys_script_fix</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 17:43:26</sys_created_on>
         <sys_id>da10d60916b959f990fddcb081d913b5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>L1 Setup - Create ACLs</sys_name>
+        <sys_package display_value="AI L1 Interview" source="NULL">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_update_name>sys_script_fix_da10d60916b959f990fddcb081d913b5</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 17:43:26</sys_updated_on>
+        <unloadable>false</unloadable>
     </sys_script_fix>
 </record_update>

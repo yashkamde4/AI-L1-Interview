@@ -1,23 +1,75 @@
-<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_email_action">
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_email_action">
     <sysevent_email_action action="INSERT_OR_UPDATE">
         <action_insert>false</action_insert>
         <action_update>false</action_update>
         <active>true</active>
+        <advanced_condition/>
+        <affected_field_on_event/>
+        <category/>
         <collection>x_acme_l1_interview</collection>
+        <condition/>
         <content_type>text/html</content_type>
+        <default_digest>false</default_digest>
+        <default_interval/>
+        <description/>
+        <digest_from/>
+        <digest_html/>
+        <digest_reply_to/>
+        <digest_separator_html/>
+        <digest_separator_text/>
+        <digest_subject/>
+        <digest_template/>
+        <digest_text/>
+        <digest_type/>
+        <digestable>false</digestable>
+        <enable_dynamic_translation>false</enable_dynamic_translation>
         <event_name>x_acme_l1.invite_candidate</event_name>
         <event_parm_1>true</event_parm_1>
         <event_parm_2>false</event_parm_2>
+        <exclude_delegates>false</exclude_delegates>
+        <force_delivery>false</force_delivery>
+        <from/>
         <generation_type>event</generation_type>
+        <importance/>
+        <include_attachments>false</include_attachments>
+        <item/>
+        <item_table/>
         <mandatory>false</mandatory>
+        <message/>
         <message_html><![CDATA[<p>Hello,</p><p>You are invited to complete the first technical interview round. It is conducted by an AI interviewer: you will hear 10 questions and answer each one by speaking.</p><p><a href="${event.parm2}">Start your interview</a></p><p>The link is valid for a limited time and can be used once. Use a quiet place and a working microphone.</p><p>Regards,<br/>HR Team</p>]]></message_html>
+        <message_list/>
+        <message_text/>
         <name>L1 Interview Invitation</name>
+        <omit_watermark>false</omit_watermark>
+        <order/>
+        <push_message_only>false</push_message_only>
+        <recipient_fields/>
+        <recipient_groups/>
+        <recipient_users/>
+        <reply_to/>
         <send_self>true</send_self>
+        <sms_alternate/>
+        <style/>
         <subject>Your technical interview invitation</subject>
-        <weight>0</weight>
-        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
-        <sys_package display_value="AI L1 Interview" source="x_acme_l1">4af0d842921d5953ad4a1db2e7b66128</sys_package>
-        <sys_update_name>sysevent_email_action_454932fcf9a55665a6b1a3d089693b9e</sys_update_name>
+        <subscribable>false</subscribable>
+        <sys_class_name>sysevent_email_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 17:43:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
         <sys_id>454932fcf9a55665a6b1a3d089693b9e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>L1 Interview Invitation</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="AI L1 Interview" source="NULL">4af0d842921d5953ad4a1db2e7b66128</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="AI L1 Interview">4af0d842921d5953ad4a1db2e7b66128</sys_scope>
+        <sys_update_name>sysevent_email_action_454932fcf9a55665a6b1a3d089693b9e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 17:43:22</sys_updated_on>
+        <sys_version/>
+        <template/>
+        <type/>
+        <weight>0</weight>
     </sysevent_email_action>
 </record_update>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="6f998c9e74c1526894ae7cb43f786736" label="AI L1 Question Bank" name="x_acme_l1_question_bank" type="collection">
+        <element choice="1" default="junior" label="Level" mandatory="true" max_length="40" name="level" type="string">
+            <choice/>
+        </element>
+        <element display="true" label="Question" mandatory="true" max_length="1000" name="question" type="string"/>
+        <element label="Expected key points" max_length="2000" name="key_points" type="string"/>
+        <element label="Skill" mandatory="true" max_length="100" name="skill" type="string"/>
+    </element>
+</database>
